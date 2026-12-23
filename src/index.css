@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-lab-bg text-slate-100 font-sans;
+    overscroll-behavior: none;
+    user-select: none;
+  }
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-lab-bg;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-lab-border rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-lab-neon/50;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-lab-card/80 backdrop-blur-md border border-lab-border rounded-2xl;
+  }
+  .neon-text {
+    text-shadow: 0 0 10px rgba(0, 229, 255, 0.5), 0 0 20px rgba(0, 229, 255, 0.3);
+  }
+  .neon-border {
+    box-shadow: 0 0 15px rgba(0, 229, 255, 0.2), inset 0 0 15px rgba(0, 229, 255, 0.05);
+  }
+  .btn-primary {
+    @apply px-5 py-2.5 rounded-xl bg-gradient-to-r from-lab-neon to-lab-neon2 text-lab-bg font-bold
+           transition-all hover:scale-105 active:scale-95 shadow-lg shadow-lab-neon/20;
+  }
+  .btn-secondary {
+    @apply px-5 py-2.5 rounded-xl bg-lab-surface border border-lab-border text-slate-200 font-semibold
+           transition-all hover:border-lab-neon/50 hover:bg-lab-card active:scale-95;
+  }
+  .btn-danger {
+    @apply px-5 py-2.5 rounded-xl bg-lab-danger/20 border border-lab-danger/50 text-red-300 font-semibold
+           transition-all hover:bg-lab-danger/30 active:scale-95;
+  }
+  .nav-item {
+    @apply flex flex-col items-center gap-1 px-3 py-2 rounded-xl transition-all text-slate-400;
+  }
+  .nav-item-active {
+    @apply text-lab-neon;
+  }
+}
+
+/* RTL/LTR support */
+[dir="rtl"] .flip-rtl {
+  transform: scaleX(-1);
+}
+
+/* Beaker liquid animation */
+.liquid-surface {
+  animation: liquid-wave 3s ease-in-out infinite;
+}
+@keyframes liquid-wave {
+  0%, 100% { transform: translateY(0) skewX(0deg); }
+  50% { transform: translateY(-3px) skewX(1deg); }
+}
+
+/* Bubble effect */
+.bubble {
+  position: absolute;
+  bottom: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  animation: bubble-rise 2s ease-in infinite;
+}
+@keyframes bubble-rise {
+  0% {
+    bottom: 0;
+    opacity: 0;
+    transform: translateX(0) scale(0.5);
+  }
+  20% {
+    opacity: 0.8;
+  }
+  100% {
+    bottom: 100%;
+    opacity: 0;
+    transform: translateX(10px) scale(1.2);
+  }
+}
+
+/* Smoke effect */
+@keyframes smoke-rise {
+  0% { transform: translateY(0) scale(1); opacity: 0.6; }
+  100% { transform: translateY(-80px) scale(2); opacity: 0; }
+}
+.smoke-particle {
+  animation: smoke-rise 3s ease-out infinite;
+}
+
+/* Flame flicker */
+@keyframes flicker {
+  0%, 100% { transform: scaleY(1) scaleX(1); opacity: 0.9; }
+  25% { transform: scaleY(1.1) scaleX(0.95); opacity: 1; }
+  50% { transform: scaleY(0.95) scaleX(1.05); opacity: 0.85; }
+  75% { transform: scaleY(1.05) scaleX(0.98); opacity: 0.95; }
+}
+.flame {
+  animation: flicker 0.3s ease-in-out infinite;
+}
+
+/* Glow effect */
+@keyframes glow {
+  0%, 100% { filter: brightness(1) drop-shadow(0 0 10px currentColor); }
+  50% { filter: brightness(1.3) drop-shadow(0 0 25px currentColor); }
+}
+.glow-effect {
+  animation: glow 2s ease-in-out infinite;
+}
+
+/* Precipitate falling */
+@keyframes precipitate-fall {
+  0% { transform: translateY(-20px); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(20px); opacity: 0.8; }
+}
+.precipitate {
+  animation: precipitate-fall 1.5s ease-in infinite;
+}
+
+/* Expanding explosion ring */
+@keyframes explode-ring {
+  0% { transform: scale(0); opacity: 1; }
+  100% { transform: scale(3); opacity: 0; }
+}
+.explosion-ring {
+  animation: explode-ring 0.8s ease-out forwards;
+}
+
+/* Color transition for liquid */
+.liquid-transition {
+  transition: background-color 0.8s ease, height 0.5s ease;
+}
+
+/* Floating molecules background */
+@keyframes float-mol {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(20px, -30px) scale(1.1); }
+  66% { transform: translate(-15px, 20px) scale(0.9); }
+}
